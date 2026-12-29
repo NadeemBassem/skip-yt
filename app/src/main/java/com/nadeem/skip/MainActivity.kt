@@ -19,6 +19,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var b: ActivityMainBinding
     private val handler = Handler(Looper.getMainLooper())
     private var selectedMinutes = 30
+    private var bindingSwitch = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -111,6 +112,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun wireSwitch() {
         b.switchSkip.setOnCheckedChangeListener { _, checked ->
+            if (bindingSwitch) return@setOnCheckedChangeListener
             if (checked && !isAccessibilityEnabled()) {
                 b.switchSkip.isChecked = false
                 MaterialAlertDialogBuilder(this)
@@ -159,7 +161,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun refresh() {
         val accessibility = isAccessibilityEnabled()
+        bindingSwitch = true
         b.switchSkip.isChecked = accessibility && Prefs.skipEnabled(this)
+        bindingSwitch = false
         b.tvSkipStatus.text = when {
             !accessibility -> getString(R.string.skip_off_perm)
             Prefs.skipEnabled(this) -> getString(R.string.skip_on)
