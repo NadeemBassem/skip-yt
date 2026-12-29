@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">سكيب</string>
+    <string name="service_label">سكيب — تخطي إعلانات يوتيوب</string>
+    <string name="service_description">بيدوس «تخطي الإعلان» في يوتيوب لوحده وقت ما الإعلان يظهر. بيشتغل على يوتيوب بس.</string>
+    <string name="tagline">يوتيوب أهدى قبل ما تنام</string>
+    <string name="skip_title">دوس سكيب أوتوماتيك</string>
+    <string name="skip_on">شغال — بيدوس تخطي بدالك</string>
+    <string name="skip_off_perm">محتاج إذن سهولة الوصول الأول</string>
+    <string name="skip_off">مقفول</string>
+    <string name="skip_count">الإعلانات اللي اتخطت: %1$d</string>
+    <string name="timer_title">مؤقت النوم</string>
+    <string name="timer_hint">اختار المدة، ولما تخلص هسألك لو لسه صاحي قبل ما أقفل.</string>
+    <string name="start">ابدأ المؤقت</string>
+    <string name="stop">إلغاء المؤقت</string>
+    <string name="custom">مخصص</string>
+    <string name="setup_link">إزاي أفعّل الإذن؟ (خطوات بالصور والكلام)</string>
+    <string name="settings">الإعدادات</string>
+    <string name="remaining">فاضل %1$s</string>
+    <string name="min_unit">%1$d دقيقة</string>
+</resources>
