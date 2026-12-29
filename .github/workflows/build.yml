@@ -23,8 +23,18 @@ jobs:
         with:
           gradle-version: '7.6.4'
 
+      - name: Decode signing keystore
+        run: echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/skip-release.jks"
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+
       - name: Build release APK
         run: gradle assembleRelease --no-daemon --stacktrace
+        env:
+          SKIP_KEYSTORE: ${{ runner.temp }}/skip-release.jks
+          SKIP_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          SKIP_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          SKIP_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 
       - name: Rename APK
         run: cp app/build/outputs/apk/release/app-release.apk skip.apk
